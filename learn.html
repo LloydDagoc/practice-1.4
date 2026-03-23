@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Sidebar Layout Bug — A Frontend Mentor Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-soft: #4a4a6a;
+    --ink-muted: #8888aa;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0e8;
+    --paper-card: #ffffff;
+    --accent: #d4541a;
+    --accent-light: #f5e6dc;
+    --blue: #2563a8;
+    --blue-light: #deeaf8;
+    --green: #1a7a4a;
+    --green-light: #d8f0e4;
+    --red: #c0392b;
+    --red-light: #fde8e6;
+    --gold: #b8860b;
+    --gold-light: #fef3d0;
+    --border: #e0ddd5;
+    --code-bg: #1a1a2e;
+    --code-text: #e8e6f0;
+    --code-kw: #ff9d6e;
+    --code-prop: #79c0ff;
+    --code-val: #a8d8a8;
+    --code-comment: #6a7aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── HEADER ─────────────────────────────────────── */
+  .page-header {
+    background: var(--ink);
+    color: white;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.06);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .page-header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.25;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .page-header p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ─── LAYOUT ─────────────────────────────────────── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* ─── SECTION ─────────────────────────────────────── */
+  .section {
+    margin-bottom: 64px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: 'Lora', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin: 28px 0 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .section p {
+    margin-bottom: 16px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+  }
+
+  /* ─── CALLOUT BOXES ───────────────────────────────── */
+  .callout {
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .callout.info {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    color: #1a3a6a;
+  }
+  .callout.info .callout-label { color: var(--blue); }
+  .callout.warn {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    color: #6a1a1a;
+  }
+  .callout.warn .callout-label { color: var(--red); }
+  .callout.success {
+    background: var(--green-light);
+    border-left: 3px solid var(--green);
+    color: #1a4a2a;
+  }
+  .callout.success .callout-label { color: var(--green); }
+  .callout.tip {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    color: #4a3a0a;
+  }
+  .callout.tip .callout-label { color: var(--gold); }
+
+  /* ─── CODE BLOCKS ─────────────────────────────────── */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .code-header {
+    background: rgba(255,255,255,0.06);
+    padding: 10px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .code-header .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .code-header .dot:nth-child(1) { background: #ff5f57; }
+  .code-header .dot:nth-child(2) { background: #febc2e; }
+  .code-header .dot:nth-child(3) { background: #28c840; }
+  pre {
+    padding: 22px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--code-text);
+    overflow-x: auto;
+  }
+  .kw  { color: var(--code-kw); }
+  .prop { color: var(--code-prop); }
+  .val { color: var(--code-val); }
+  .cmt { color: var(--code-comment); font-style: italic; }
+  .tag { color: #ff9d6e; }
+  .attr { color: var(--code-prop); }
+  .str { color: var(--code-val); }
+  .hl { background: rgba(212,84,26,0.18); display: block; margin: 0 -24px; padding: 0 24px; }
+  .hl-green { background: rgba(26,122,74,0.2); display: block; margin: 0 -24px; padding: 0 24px; }
+
+  /* ─── INLINE CODE ─────────────────────────────────── */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--accent);
+  }
+
+  /* ─── ANALOGY CARD ─────────────────────────────────── */
+  .analogy-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 30px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .analogy-card .quote-mark {
+    font-family: 'Lora', serif;
+    font-size: 80px;
+    color: var(--accent);
+    opacity: 0.15;
+    position: absolute;
+    top: 10px; left: 20px;
+    line-height: 1;
+  }
+  .analogy-card p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--ink);
+    margin: 0;
+    padding-left: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .analogy-card .source {
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    padding-left: 20px;
+    display: block;
+  }
+
+  /* ─── COMPARISON TABLE ─────────────────────────────── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .compare-card {
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .compare-card.bad {
+    background: var(--red-light);
+    border: 1px solid #f5c0bb;
+  }
+  .compare-card.good {
+    background: var(--green-light);
+    border: 1px solid #b0ddc6;
+  }
+  .compare-card .compare-label {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .compare-card.bad .compare-label { color: var(--red); }
+  .compare-card.good .compare-label { color: var(--green); }
+  .compare-card p { font-size: 14px; margin: 0; }
+  .compare-card.bad p { color: #6a1a1a; }
+  .compare-card.good p { color: #1a4a2a; }
+
+  /* ─── VISUAL DIAGRAM ───────────────────────────────── */
+  .diagram {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    margin: 28px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .diagram-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .dom-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dom-node {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dom-node .badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dom-node.body-node { background: #f0f0f8; color: #3a3a6a; margin-left: 0; }
+  .dom-node.sidebar-bad { background: #fde8e6; color: #6a1a1a; margin-left: 28px; }
+  .dom-node.sidebar-bad .badge { background: #f5c0bb; color: var(--red); }
+  .dom-node.sidebar-good { background: var(--green-light); color: #1a4a2a; margin-left: 28px; }
+  .dom-node.sidebar-good .badge { background: #b0ddc6; color: var(--green); }
+  .dom-node.overlay-bad { background: #1a1a2e; color: #ff9d9d; margin-left: 56px; }
+  .dom-node.overlay-bad .badge { background: rgba(192,57,43,0.4); color: #ff9d9d; }
+  .dom-node.overlay-good { background: #1a1a2e; color: #a8d8a8; margin-left: 56px; }
+  .dom-node.overlay-good .badge { background: rgba(26,122,74,0.4); color: #a8d8a8; }
+  .connector {
+    width: 2px; height: 16px;
+    background: var(--border);
+    margin-left: 42px;
+  }
+  .connector.deep { margin-left: 70px; }
+
+  /* ─── DEFINITION ROWS ──────────────────────────────── */
+  .def-list { margin: 20px 0; }
+  .def-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .def-row:first-child { border-top: 1px solid var(--border); }
+  .def-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    line-height: 1.5;
+  }
+  .def-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── PRACTICE QUESTIONS ───────────────────────────── */
+  .practice-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .practice-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    position: relative;
+  }
+  .practice-num {
+    position: absolute;
+    top: -14px; left: 22px;
+    background: var(--ink);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+  }
+  .practice-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .practice-card strong { color: var(--ink); }
+
+  /* ─── SUMMARY TABLE ────────────────────────────────── */
+  .summary-box {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 40px 44px;
+    margin: 40px 0;
+    color: white;
+  }
+  .summary-box h2 {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .summary-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    align-items: start;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .summary-val {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+  }
+  .summary-val code {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #ff9d6e;
+    font-size: 12.5px;
+  }
+
+  /* ─── STEP MISTAKE CALLOUT ─────────────────────────── */
+  .mistake-block {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .mistake-header {
+    background: #fff8f6;
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+  .mistake-body {
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 640px) {
+    .content { padding: 40px 20px 80px; }
+    .page-header { padding: 44px 24px 40px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .def-row { grid-template-columns: 1fr; gap: 6px; }
+    .summary-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <span class="header-tag">Frontend Mentorship · CSS Positioning</span>
+  <h1>Why your overlay escaped the sidebar — and how to fix it</h1>
+  <p>A patient, step-by-step explanation of containing blocks, position: relative, and how absolutely-positioned elements find their anchor.</p>
+</header>
+
+<div class="content">
+
+  <!-- ── 1. WHAT IS WRONG ── -->
+  <section class="section">
+    <span class="section-num">Step 01</span>
+    <h2>What is wrong in your layout</h2>
+    <p>
+      Your <code>.overlay</code> is stretching across the <strong>entire page width</strong> instead of staying inside the left sidebar. The overlay bleeds over the main content area, ignoring the boundary of <code>.sidebar</code> completely.
+    </p>
+    <div class="callout warn">
+      <span class="callout-label">⚠ The symptom</span>
+      The gray semi-transparent band spans 100% of the viewport rather than 30% (the sidebar's column width). Your logo and brand name are centered on the full page, not within the sidebar.
+    </div>
+    <p>This is not an HTML structure problem — your nesting is correct. It is purely a CSS positioning problem.</p>
+  </section>
+
+  <!-- ── 2. PROPER CSS TERM ── -->
+  <section class="section">
+    <span class="section-num">Step 02</span>
+    <h2>The proper CSS term: Containing Block</h2>
+    <p>The concept at the root of this bug is the <strong>containing block</strong>.</p>
+    <div class="def-list">
+      <div class="def-row">
+        <span class="def-term">containing block</span>
+        <span class="def-desc">The rectangle that an absolutely-positioned element uses as its coordinate system. It determines where <code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code>, and percentage-based sizes are measured from.</span>
+      </div>
+      <div class="def-row">
+        <span class="def-term">position: static</span>
+        <span class="def-desc">The default for every element. A static element does <em>not</em> establish a containing block for absolutely-positioned children. It is invisible to them.</span>
+      </div>
+      <div class="def-row">
+        <span class="def-term">position: relative</span>
+        <span class="def-desc">Stays in normal document flow (doesn't move unless you use top/left/etc.), but <em>does</em> establish a new containing block. This is the key to anchoring children.</span>
+      </div>
+      <div class="def-row">
+        <span class="def-term">position: absolute</span>
+        <span class="def-desc">Removes the element from normal document flow and positions it relative to its nearest positioned ancestor — the containing block.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. WHY IT HAPPENS ── -->
+  <section class="section">
+    <span class="section-num">Step 03</span>
+    <h2>Why it happens — beginner-friendly explanation</h2>
+
+    <div class="analogy-card">
+      <span class="quote-mark">"</span>
+      <p>Think of <code>position: absolute</code> as a child that ignores its parent — unless that parent physically stands up and says <em>"I am your frame of reference."</em> A parent with <code>position: static</code> is sitting down, invisible. The child keeps walking up the family tree until it finds someone standing.</p>
+      <span class="source">— How to mentally model containing blocks</span>
+    </div>
+
+    <p>In your code, <code>.sidebar</code> has <code>position: static</code> (the default — you never set it otherwise). So when <code>.overlay</code> applies <code>position: absolute</code>, it looks up the DOM tree for a positioned ancestor:</p>
+
+    <div class="diagram">
+      <p class="diagram-title">DOM tree — what .overlay "sees" when looking for its containing block</p>
+      <div class="dom-tree">
+        <div class="dom-node body-node"><span>&#60;body&#62;</span> <span class="badge" style="background:#ddeeff;color:#2563a8;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;">positioned? NO (static)</span></div>
+        <div class="connector"></div>
+        <div class="dom-node sidebar-bad"><span>.sidebar</span> <span class="badge">positioned? ✗ STATIC — skipped!</span></div>
+        <div class="connector deep"></div>
+        <div class="dom-node overlay-bad"><span>.overlay</span> <span class="badge">anchors to: VIEWPORT 😬</span></div>
+      </div>
+    </div>
+
+    <p>Because <code>.sidebar</code> is static, <code>.overlay</code> skips it and anchors to the <code>&lt;html&gt;</code> element (the viewport). That is why <code>left: 0; right: 0</code> means <em>full page width</em>, not sidebar width.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card bad">
+        <span class="compare-label">✗ What beginners usually say</span>
+        <p>"The child should stay inside its parent because it is nested inside it in HTML."</p>
+      </div>
+      <div class="compare-card good">
+        <span class="compare-label">✓ The more correct CSS term</span>
+        <p>"An absolutely-positioned element positions itself relative to its <strong>containing block</strong>, which is its nearest <em>positioned</em> ancestor — not just any HTML parent."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. PROPER STRUCTURE ── -->
+  <section class="section">
+    <span class="section-num">Step 04</span>
+    <h2>Proper structure for a sidebar with overlay</h2>
+    <p>Your HTML nesting is already correct. The only change needed is in your CSS. Here is the structure that works:</p>
+    <ul style="margin: 0 0 20px 24px; color: var(--ink-soft); font-size: 15px; line-height: 2;">
+      <li><code>.sidebar</code> — holds the background image, becomes the positioning context</li>
+      <li><code>.overlay</code> — absolutely positioned <em>inside</em> .sidebar (stretches its full width)</li>
+      <li><code>.logo</code> and <code>h1</code> — children of .overlay, centered with flexbox</li>
+    </ul>
+    <p>Once <code>.sidebar</code> has <code>position: relative</code>, it becomes a standing parent. Any <code>position: absolute</code> child will now measure itself against <em>the sidebar's edges</em>, not the viewport.</p>
+
+    <div class="diagram">
+      <p class="diagram-title">DOM tree — after the fix</p>
+      <div class="dom-tree">
+        <div class="dom-node body-node"><span>&#60;body&#62;</span></div>
+        <div class="connector"></div>
+        <div class="dom-node sidebar-good"><span>.sidebar</span> <span class="badge">position: relative ✓ — IS the containing block</span></div>
+        <div class="connector deep"></div>
+        <div class="dom-node overlay-good"><span>.overlay</span> <span class="badge">anchors to: .sidebar ✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. POSITIONING CONTEXT ── -->
+  <section class="section">
+    <span class="section-num">Step 05</span>
+    <h2>Which element should be the positioning context and why</h2>
+    <p><code>.sidebar</code> should be the positioning context. Add <code>position: relative</code> to it.</p>
+    <div class="callout tip">
+      <span class="callout-label">💡 Key insight</span>
+      <code>position: relative</code> without any <code>top</code>, <code>left</code>, <code>right</code>, or <code>bottom</code> values does <strong>not move the element at all</strong>. It sits exactly where it always was. The only effect is that it now establishes a containing block for its absolutely-positioned descendants. It is the smallest possible change with the biggest positional impact.
+    </div>
+    <p>The reason you want <code>.sidebar</code> to be the containing block: it is the visual boundary you want the overlay to respect. The overlay should match the sidebar's width and position — so the sidebar should be the ruler it measures itself against.</p>
+  </section>
+
+  <!-- ── 6. THE FOUR CONCEPTS ── -->
+  <section class="section">
+    <span class="section-num">Step 06</span>
+    <h2>The relationship between the four concepts</h2>
+
+    <h3>Normal document flow</h3>
+    <p>By default, elements stack vertically (block elements) or horizontally (inline elements) one after another. Every element participates in this flow and takes up space that pushes other elements around.</p>
+
+    <h3>position: relative</h3>
+    <p>The element stays in normal flow (other elements still see it, it still takes up its original space). Optionally, you can nudge it visually with <code>top</code>/<code>left</code>/etc. Most importantly: it declares itself as a <strong>containing block</strong> for positioned descendants.</p>
+
+    <h3>position: absolute</h3>
+    <p>The element is <strong>removed from normal document flow</strong> — it no longer pushes other elements. It floats above the layout and positions itself relative to its containing block. <code>left: 0; right: 0</code> stretches it to the full width of its containing block (not the whole page, if you set up containment correctly).</p>
+
+    <h3>Containing block</h3>
+    <p>The rectangle used as the coordinate origin for an absolutely-positioned element. It is established by the nearest ancestor with <code>position</code> set to anything <em>other than</em> <code>static</code>. If no such ancestor exists, the initial containing block (the viewport) is used.</p>
+
+    <div class="callout info">
+      <span class="callout-label">📐 The mental model</span>
+      <strong>HTML nesting ≠ CSS containment.</strong> Your DOM parent is not automatically your positioning parent. You must opt into containment by setting <code>position: relative</code> (or <code>absolute</code>, <code>fixed</code>, <code>sticky</code>) on the ancestor you want to be the anchor.
+    </div>
+  </section>
+
+  <!-- ── 7. THE MISTAKE ── -->
+  <section class="section">
+    <span class="section-num">Step 07</span>
+    <h2>The specific mistake in your code</h2>
+    <p>Without rewriting everything: the single line causing the entire bug is this absence:</p>
+
+    <div class="mistake-block">
+      <div class="mistake-header">⚑ &nbsp; Missing declaration in .sidebar</div>
+      <div class="mistake-body">
+        Your <code>.sidebar</code> rule has a background image, background-size, background-position, and background-repeat — but it is <strong>missing <code>position: relative</code></strong>. Without it, <code>.sidebar</code> is a static element, invisible to the absolutely-positioned <code>.overlay</code>. The overlay skips it entirely and latches onto the viewport instead.
+      </div>
+    </div>
+
+    <p>Your <code>.overlay</code> CSS also has <code>left: 0; right: 0</code> — which is correct thinking. Once the containing block is <code>.sidebar</code>, those values will correctly stretch the overlay to the sidebar's full width. You do not need to change those.</p>
+  </section>
+
+  <!-- ── 8. CORRECTED EXAMPLE ── -->
+  <section class="section">
+    <span class="section-num">Step 08</span>
+    <h2>Small corrected example</h2>
+    <p>Here is a minimal, working version that matches your goal. The only meaningful CSS change is one line added to <code>.sidebar</code>:</p>
+
+    <div class="code-block">
+      <div class="code-header"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;form.css — corrected</div>
+      <pre><span class="prop">body</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">30% 70%</span>;
+  <span class="prop">height</span>: <span class="val">100vh</span>;
+  <span class="prop">margin</span>: <span class="val">0</span>;
+}
+
+<span class="prop">.sidebar</span> {
+  <span class="prop">background-image</span>: <span class="val">url(../views/images/photo.jpg)</span>;
+  <span class="prop">background-size</span>: <span class="val">cover</span>;
+  <span class="prop">background-position</span>: <span class="val">center</span>;
+  <span class="prop">background-repeat</span>: <span class="val">no-repeat</span>;
+<span class="hl-green">  <span class="prop">position</span>: <span class="val">relative</span>; <span class="cmt">/* ← THE FIX: establishes containing block */</span></span>
+}
+
+<span class="prop">.overlay</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">top</span>: <span class="val">100px</span>;
+  <span class="prop">left</span>: <span class="val">0</span>;
+  <span class="prop">right</span>: <span class="val">0</span>;
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+  <span class="prop">padding</span>: <span class="val">24px 0</span>; <span class="cmt">/* add height for the band */</span>
+  <span class="prop">background-color</span>: <span class="val">rgba(0, 0, 0, 0.5)</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+  <span class="prop">z-index</span>: <span class="val">1</span>;
+}
+
+<span class="prop">.overlay .logo</span> {
+  <span class="prop">height</span>: <span class="val">120px</span>;
+}</pre>
+    </div>
+
+    <div class="callout success">
+      <span class="callout-label">✓ What this achieves</span>
+      Now <code>.sidebar</code> is the containing block. <code>left: 0; right: 0</code> on <code>.overlay</code> stretches it from the sidebar's left edge to the sidebar's right edge — exactly 30% of the page. The right panel is untouched.
+    </div>
+
+    <p>Notice: your HTML does not change at all. One CSS line is all it takes.</p>
+  </section>
+
+  <!-- ── 9. PRACTICE QUESTIONS ── -->
+  <section class="section">
+    <span class="section-num">Step 09</span>
+    <h2>3 practice questions to test your understanding</h2>
+
+    <div class="practice-grid">
+      <div class="practice-card">
+        <span class="practice-num">Q1</span>
+        <p>You have a card component. Inside it, you want to place a <strong>"SALE" badge</strong> in the top-right corner using <code>position: absolute; top: 10px; right: 10px</code>. The badge keeps appearing in the top-right corner of the <em>whole page</em> instead. What is the one CSS property you need to add, and to which element do you add it?</p>
+      </div>
+      <div class="practice-card">
+        <span class="practice-num">Q2</span>
+        <p>A developer sets <code>position: relative; top: 20px</code> on a paragraph. <strong>Does this remove the paragraph from normal document flow?</strong> Will the elements below it move up to fill the gap, or will they stay where they are as if the paragraph hadn't moved?</p>
+      </div>
+      <div class="practice-card">
+        <span class="practice-num">Q3</span>
+        <p>You have this nesting: <code>&#60;section&#62; → &#60;article&#62; → &#60;div class="tooltip"&#62;</code>. The tooltip has <code>position: absolute</code>. The <code>article</code> has <code>position: relative</code>. The <code>section</code> also has <code>position: relative</code>. <strong>Which element is the tooltip's containing block — section or article?</strong> Why?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SUMMARY ── -->
+  <div class="summary-box">
+    <h2>Lesson Summary</h2>
+    <div class="summary-row">
+      <span class="summary-key">Problem</span>
+      <span class="summary-val">The <code>.overlay</code> stretches across the full page width instead of staying inside the sidebar.</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-key">Cause</span>
+      <span class="summary-val"><code>.sidebar</code> has <code>position: static</code> (the default), so it is not a valid containing block. The absolutely-positioned <code>.overlay</code> skips it and anchors to the viewport instead.</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-key">Correct term</span>
+      <span class="summary-val"><strong>Containing block</strong> — the nearest positioned ancestor that an absolutely-positioned element uses as its coordinate and size reference.</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-key">Rule to remember</span>
+      <span class="summary-val">HTML nesting does not create CSS containment. An absolutely-positioned element ignores any ancestor with <code>position: static</code>. You must explicitly opt in with <code>position: relative</code> (or absolute/fixed/sticky).</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-key">Better structure</span>
+      <span class="summary-val">Add <code>position: relative</code> to <code>.sidebar</code>. This costs nothing visually (the sidebar does not move) but makes it the containing block. Now <code>left: 0; right: 0</code> on <code>.overlay</code> means "stretch to the sidebar's edges," not the viewport's.</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

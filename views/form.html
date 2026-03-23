@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: "Norse";
+            src: url(/style/Norse.otf);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: rgb(244, 244, 243);
+        }
+
+        .brand-name {
+            font-family: "Norse", sans-serif;
+            color: white;
+            font-size: 8rem;
+        }
+
+        .overlay-content {
+            top: 25%;
+        }
+
+        .photo-owner {
+            position: absolute;
+            bottom: 1px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .picture-author {
+            color: white;
+            font-size: 1rem;
+            font-weight: 100;
+        }
+
+        a:link {
+            color: white;
+        }
+
+        .first-section,
+        .second-section,
+        .third-section {
+            padding-inline: clamp(2rem, 5vw, 4.5rem)
+        }
+
+        .first-section {
+            padding-top: clamp(5rem, 14vh, 9rem);
+            padding-bottom: 3rem;
+        }
+
+        .fsection-contents {
+            max-width: 45rem;
+        }
+
+        .first-section p {
+            line-height: 1.22;
+            letter-spacing: -0.01em;
+            margin: 0;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+        }
+
+        .fsection-contents p+p {
+            margin-top: 2rem;
+        }
+
+        .second-section {
+            border: solid 0px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            height: auto;
+            box-shadow: 0 3px 5px rgba(15, 23, 42, 0.2);
+
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(420px, 1fr));
+            gap: 1.35rem 4rem;
+            max-width: 44rem;
+        }
+
+        .form-field {
+            display: flex;
+            gap: 0.33rem;
+            flex-direction: column;
+        }
+
+        .form-field label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--label);
+        }
+
+        .form-field input {
+            width: 100%;
+            height: 2.7rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid rgb(0, 0, 0, 0.1);
+            border-radius: 0.32rem;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .button {
+            background-color: rgb(39, 75, 39);
+            padding: clamp(1rem, 2vh, 2rem);
+            color: white;
+        }
+        .action{
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 50px;
+
+        }
+        .action a{
+            color: green;
+            text-decoration: none;
+        }
+        .action p{
+            font-size: 0.5rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: grid; grid-template-columns: minmax(320px, 35%) 1fr; height: 100vh;">
+        <aside
+            style="background-image: url(./images/halie-west-25xggax4bSA-unsplash.jpg); background-position: center; background-repeat: no-repeat; background-size: cover; position:relative;">
+            <div class="overlay-content"
+                style="position:absolute; background-color: rgb(0,0,0,0.5); height: 120px;width: 100%; display:flex; justify-content: center; align-items: center; padding-block: 10px;">
+                <img src="./images/odin-lined.png" alt="logo" style="height: 100%;">
+                <h1 class="brand-name">ODIN</h1>
+            </div>
+            <div class="photo-owner">
+                <h1 class="picture-author">Photo by <a href="#">Halie West</a> on <a href="#">Whiplash</a></h1>
+            </div>
+        </aside>
+        <main style="display: grid; grid-template-rows: auto auto 1fr; ">
+            <section class="first-section">
+                <div class="fsection-contents">
+                    <p>This is not a real online service! You know you need something
+                        like this in your life to help you realize your deepest dreams.
+                        Sign up <em>now</em> to get started.
+                    </p>
+                    <p>You <em>know</em> you want to.</p>
+                </div>
+            </section>
+            <section class="second-section">
+                <h1>Let's do it.</h1>
+                <div style="padding-bottom: clamp(3rem, 10vh, 1rem);">
+                    <form class="form-grid" id="form" action="#" method="post">
+                        <div class="form-field">
+                            <label for="fname">First Name:</label>
+                            <input id="fname" type="text" name="fname" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="lname">Last Name:</label>
+                            <input type="text" id="lname" name="lname" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="john@email.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone-number">Phone Number:</label>
+                            <input type="number" id="phone-number" placeholder="09xxxxxxxxx" minmax="11" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="password">Paswword:</label>
+                            <input type="password" id="password" name="password" minlength="8">
+                        </div>
+                        <div class="form-field">
+                            <label for="confirm-password">Confirm Password:</label>
+                            <input type="password" id="confirm-password" name="confirm-password" required>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+            <div class="action">
+                <button class="button" type="submit" id="form">
+                    Create Account
+                </button>
+                <div>
+                    <p>Already have an account?<a href="#"> Log in</a></p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

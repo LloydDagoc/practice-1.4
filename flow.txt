@@ -1,0 +1,18 @@
+2 column
+-left
+    -image background
+    -overlay div for the logo and name
+        -logo image alongside the Name "ODIN"
+-right
+    -text area above the form
+    -form  
+        -title "let's Do It"
+        -First Name
+        -Last Name
+        -Email
+        -Phone Number
+        -Password
+        -Confirm Password
+    -below the form
+        -button
+        -already have an account?

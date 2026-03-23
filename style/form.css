@@ -1,0 +1,257 @@
+@font-face {
+    font-family: "Norse";
+    src: url(../style/Norse.otf);
+}
+
+:root {
+    --page-bg: #f4f5f1;
+    --panel-bg: #ffffff;
+    --text-main: #1f2933;
+    --text-muted: #4a5562;
+    --label: #4f5966;
+    --border: #d8dde3;
+    --accent: #596d48;
+    --focus: #2d62ff;
+    --error: #d1392f;
+    --shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;   
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background: var(--page-bg);
+}
+
+/* Universal tip: use grid when you are placing large page regions in rows or columns. */
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 35vw) 1fr;
+    min-height: 100vh;
+}
+
+/* Fix: position relative makes the sidebar the containing block for the overlay band. */
+.sidebar {
+    position: relative;
+    min-height: 100vh;
+    background-image: url(../views/images/halie-west-25xggax4bSA-unsplash.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Flex is a good fit here because the logo row only needs one direction: left-to-right alignment. */
+.brand-band {
+    position: absolute;
+    top: clamp(7rem, 18vh, 11rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.brand-logo {
+    width: clamp(4.5rem, 8vw, 5.5rem);
+    height: auto;
+}
+
+.brand-name {
+    margin: 0;
+    font-family: "Norse", sans-serif;
+    font-size: clamp(4rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+.photo-credit {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.content-panel {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    background: var(--page-bg);
+}
+
+.intro-section,
+.form-section,
+.action-section {
+    padding-inline: clamp(2rem, 5vw, 4.5rem);
+}
+
+.intro-section {
+    padding-top: clamp(5rem, 14vh, 9rem);
+    padding-bottom: 3rem;
+}
+
+.intro-copy {
+    max-width: 45rem;
+}
+
+.intro-copy p {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+}
+
+.intro-copy p + p {
+    margin-top: 2rem;
+}
+
+.form-section {
+    background: var(--panel-bg);
+    padding-top: 1.75rem;
+    padding-bottom: 2.2rem;
+    box-shadow: var(--shadow);
+}
+
+.form-section h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 2.8vw, 2.5rem);
+    line-height: 1.1;
+    color: #2f3944;
+}
+
+/* Grid is cleaner for the form because the fields need both rows and columns. */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 1.35rem 4rem;
+    max-width: 44rem;
+}
+
+/* Structure tip: one wrapper per field keeps label, input, help text, and errors together. */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.form-field label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label);
+}
+
+.form-field input {
+    width: 100%;
+    height: 2.7rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.32rem;
+    font-size: 1rem;
+    color: var(--text-main);
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(45, 98, 255, 0.15);
+}
+
+/* Demo state: these fields are marked as errors to match the reference image. */
+.form-field input.is-error {
+    border-color: var(--error);
+}
+
+.form-field input.is-error:focus {
+    box-shadow: 0 0 0 3px rgba(209, 57, 47, 0.12);
+}
+
+.action-section {
+    padding-top: 2.25rem;
+    padding-bottom: 3.5rem;
+}
+
+.create-account {
+    border: 0;
+    border-radius: 0.6rem;
+    padding: 1rem 3rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--accent);
+    box-shadow: 0 10px 18px rgba(89, 109, 72, 0.28);
+    cursor: pointer;
+}
+
+.create-account:hover {
+    background: #50633f;
+}
+
+.account-copy {
+    margin: 2rem 0 0;
+    font-size: 1.2rem;
+}
+
+.account-copy a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account-copy a:hover {
+    text-decoration: underline;
+}
+
+/* Universal tip: add breakpoints only after the default layout works well on desktop. */
+@media (max-width: 960px) {
+    .page-layout {
+        grid-template-columns: minmax(240px, 32vw) 1fr;
+    }
+
+    .form-grid {
+        gap: 1.2rem 2rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: 18rem;
+    }
+
+    .brand-band {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .intro-section {
+        padding-top: 2.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+}
